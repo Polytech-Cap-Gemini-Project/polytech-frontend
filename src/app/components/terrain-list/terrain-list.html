@@ -1,0 +1,41 @@
+<div class="top-bar-actions">
+  <a mat-flat-button class="btn-add-yellow" routerLink="/terrains/new">
+    <mat-icon>add</mat-icon> Ajouter
+  </a>
+</div>
+
+<div class="table-container mat-elevation-z2">
+  <table mat-table [dataSource]="dataSource">
+    <ng-container matColumnDef="nom">
+      <th mat-header-cell *matHeaderCellDef>Nom</th>
+      <td mat-cell *matCellDef="let t">{{ t.nom }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="capacite">
+      <th mat-header-cell *matHeaderCellDef>Capacité</th>
+      <td mat-cell *matCellDef="let t">{{ t.capacite }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="pointGeo">
+      <th mat-header-cell *matHeaderCellDef>PointGeo</th>
+      <td mat-cell *matCellDef="let t">{{ t.coordonnees?.geolocalisation }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>Actions</th>
+      <td mat-cell *matCellDef="let t">
+        <a mat-button class="btn-edit-purple" [routerLink]="['/terrains/edit', t.id]">
+          <mat-icon>edit</mat-icon> Modifier
+        </a>
+        <button mat-icon-button class="btn-delete-red" (click)="deleteTerrain(t.id)" aria-label="Supprimer">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <mat-paginator [pageSizeOptions]="[5, 10, 25]" showFirstLastButtons></mat-paginator>
+</div>

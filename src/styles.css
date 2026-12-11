@@ -1,1 +1,153 @@
-/* You can add global styles to this file, and also import other style files */
+html, body {
+  height: 100%;
+  margin: 0;
+  background-color: #ffffff;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* Barre supérieure violette */
+.polytech-toolbar {
+  background-color: #5e35b1 !important;
+  color: #ffffff !important;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 24px !important;
+}
+
+.polytech-brand {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.polytech-nav-link {
+  color: rgba(255, 255, 255, 0.85) !important;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 400;
+  padding: 6px 10px;
+  border-radius: 4px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.polytech-nav-link:hover,
+.polytech-nav-link.active-link {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+/* Conteneur principal */
+.page-content {
+  padding: 20px 24px;
+}
+
+/* Barre d'actions au-dessus des tableaux */
+.top-bar-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.top-bar-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+/* Bouton jaune "+ Ajouter" */
+.btn-add-yellow {
+  background-color: #ffd740 !important;
+  color: #212121 !important;
+  font-weight: 500 !important;
+  border-radius: 6px !important;
+}
+
+/* Tableau blanc Material */
+.table-container {
+  background: #ffffff;
+}
+
+table.mat-mdc-table {
+  width: 100%;
+  background: #ffffff !important;
+}
+
+.mat-mdc-header-cell {
+  font-weight: 500 !important;
+  color: rgba(0, 0, 0, 0.87) !important;
+  font-size: 0.85rem !important;
+}
+
+.mat-mdc-cell {
+  color: rgba(0, 0, 0, 0.87) !important;
+  font-size: 0.875rem !important;
+}
+
+.btn-edit-purple {
+  color: #5e35b1 !important;
+  font-weight: 500 !important;
+}
+
+.btn-delete-red {
+  color: #e53935 !important;
+}
+
+.mat-mdc-paginator {
+  background: #ffffff !important;
+}
+
+/* Formulaire centré comme sur la capture 2 */
+.center-form-container {
+  max-width: 440px;
+  margin: 36px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.center-form-title {
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: #212121;
+  margin: 0 0 28px 0;
+  text-align: center;
+}
+
+.center-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.lat-lng-row {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+}
+
+.lat-lng-row mat-form-field {
+  flex: 1;
+}
+
+.submit-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.btn-submit-purple:not(:disabled) {
+  background-color: #5e35b1 !important;
+  color: #ffffff !important;
+}

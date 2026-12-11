@@ -1,0 +1,31 @@
+<div class="center-form-container">
+  <h2 class="center-form-title">
+    {{ isEditMode ? 'Modifier une réservation' : 'Créer une réservation' }}
+  </h2>
+
+  <form class="center-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Utilisateur:</mat-label>
+      <mat-select formControlName="utilisateurId" required>
+        @for (u of utilisateurs; track u.id) {
+        <mat-option [value]="u.id">{{ u.email }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Lieux:</mat-label>
+      <mat-select formControlName="terrainId" required>
+        @for (t of terrains; track t.id) {
+        <mat-option [value]="t.id">{{ t.nom }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <div class="submit-row">
+      <button mat-raised-button class="btn-submit-purple" type="submit" [disabled]="form.invalid">
+        {{ isEditMode ? 'Modifier' : 'Créer' }}
+      </button>
+    </div>
+  </form>
+</div>

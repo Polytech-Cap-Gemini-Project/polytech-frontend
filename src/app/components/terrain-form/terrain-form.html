@@ -1,0 +1,35 @@
+<div class="center-form-container">
+  <h2 class="center-form-title">
+    {{ isEditMode ? 'Modifier une donnée' : 'Créer une donnée' }}
+  </h2>
+
+  <form class="center-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Nom:</mat-label>
+      <input matInput formControlName="nom" required />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Capacité:</mat-label>
+      <input matInput type="number" formControlName="capacite" required />
+    </mat-form-field>
+
+    <div class="lat-lng-row">
+      <mat-form-field appearance="fill">
+        <mat-label>Latitude</mat-label>
+        <input matInput type="number" step="any" formControlName="latitude" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Longitude</mat-label>
+        <input matInput type="number" step="any" formControlName="longitude" required />
+      </mat-form-field>
+    </div>
+
+    <div class="submit-row">
+      <button mat-raised-button class="btn-submit-purple" type="submit" [disabled]="form.invalid">
+        {{ isEditMode ? 'Modifier' : 'Créer' }}
+      </button>
+    </div>
+  </form>
+</div>
