@@ -1,7 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { forkJoin } from 'rxjs';
+import { forkJoin, of} from 'rxjs';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
@@ -41,34 +41,32 @@ export class ReservationFormComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    forkJoin({
-      utilisateurs: this.utilisateurService.getAll(),
-      terrains: this.terrainService.getAll()
-    }).subscribe({
-      next: ({ utilisateurs, terrains }) => {
-        this.utilisateurs = utilisateurs;
-        this.terrains = terrains;
-      },
-      error: (err) => console.error('Erreur chargement listes :', err)
-    });
-
     const idParam = this.route.snapshot.paramMap.get('id');
     if (idParam) {
       this.isEditMode = true;
       this.reservationId = Number(idParam);
-      this.reservationService.getAll().subscribe({
-        next: (reservations) => {
-          const found = reservations.find((r) => r.id === this.reservationId);
-          if (found) {
-            this.form.patchValue({
-              utilisateurId: found.utilisateurId,
-              terrainId: found.terrainId
-            });
-          }
-        },
-        error: (err) => console.error('Erreur récupération réservation :', err)
-      });
     }
+
+    forkJoin({
+      utilisateurs: this.utilisateurService.getAll(),
+      terrains: this.terrainService.getAll(),
+      reservation: this.isEditMode && this.reservationId
+        ? this.reservationService.getById(this.reservationId)
+        : of(null)
+    }).subscribe({
+      next: ({ utilisateurs, terrains, reservation }) => {
+        this.utilisateurs = utilisateurs;
+        this.terrains = terrains;
+
+        if (reservation) {
+          this.form.patchValue({
+            utilisateurId: reservation.utilisateurId,
+            terrainId: reservation.terrainId
+          });
+        }
+      },
+      error: (err) => console.error('Erreur chargement formulaire :', err)
+    });
   }
 
   onSubmit(): void {
@@ -91,4 +89,6 @@ export class ReservationFormComponent implements OnInit {
       error: (err) => console.error('Erreur enregistrement réservation :', err)
     });
   }
+
+
 }
