@@ -12,11 +12,9 @@ import { Terrain } from '../../models/terrain.model';
   selector: 'app-terrain-form',
   imports: [
     ReactiveFormsModule,
-    RouterLink,
     MatFormFieldModule,
     MatInputModule,
-    MatButtonModule,
-    MatIconModule
+    MatButtonModule
   ],
   templateUrl: './terrain-form.html'
 })
