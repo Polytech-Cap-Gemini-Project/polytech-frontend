@@ -4,7 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { TerrainService } from '../../services/terrain.service';
 import { Terrain } from '../../models/terrain.model';
 
@@ -23,6 +23,7 @@ export class TerrainFormComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private terrainService = inject(TerrainService);
+  private snackBar = inject(MatSnackBar);
 
   isEditMode = false;
   terrainId?: number;
@@ -51,7 +52,9 @@ export class TerrainFormComponent implements OnInit {
             longitude: lon ? Number(lon.trim()) : 0
           });
         },
-        error: (err) => console.error('Erreur récupération terrain :', err)
+        error: () => {
+          this.snackBar.open('Erreur lors du chargement du terrain.', 'Fermer', { duration: 4000 });
+        }
       });
     }
   }
@@ -75,8 +78,15 @@ export class TerrainFormComponent implements OnInit {
       : this.terrainService.create(payload);
 
     request$.subscribe({
-      next: () => this.router.navigate(['/terrains']),
-      error: (err) => console.error('Erreur enregistrement :', err)
+      next: () => {
+        const msg = this.isEditMode ? 'Terrain modifié avec succès.' : 'Terrain créé avec succès.';
+        this.snackBar.open(msg, 'OK', { duration: 3000 });
+        this.router.navigate(['/terrains']);
+      },
+      error: (err) => {
+        const message = err.error?.message || 'Erreur lors de l\'enregistrement du terrain.';
+        this.snackBar.open(message, 'Fermer', { duration: 5000 });
+      }
     });
   }
 }

@@ -6,6 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { Terrain } from '../../models/terrain.model';
 import { TerrainService } from '../../services/terrain.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-terrain-list',
@@ -20,6 +21,7 @@ import { TerrainService } from '../../services/terrain.service';
 })
 export class TerrainListComponent implements OnInit, AfterViewInit {
   private terrainService = inject(TerrainService);
+  private snackBar = inject(MatSnackBar);
 
   displayedColumns: string[] = ['nom', 'capacite', 'pointGeo', 'actions'];
   dataSource = new MatTableDataSource<Terrain>([]);
@@ -36,16 +38,26 @@ export class TerrainListComponent implements OnInit, AfterViewInit {
 
   loadTerrains(): void {
     this.terrainService.getAll().subscribe({
-      next: (terrains) => (this.dataSource.data = terrains),
-      error: (err) => console.error('Erreur chargement terrains :', err)
+      next: (data) => (this.dataSource.data = data),
+      error: () => {
+        this.snackBar.open('Impossible de charger la liste des terrains.', 'Fermer', {
+          duration: 4000
+        });
+      }
     });
   }
 
   deleteTerrain(id?: number): void {
     if (!id) return;
     this.terrainService.delete(id).subscribe({
-      next: () => this.loadTerrains(),
-      error: (err) => console.error('Erreur suppression :', err)
+      next: () => {
+        this.snackBar.open('Terrain supprimé avec succès.', 'OK', { duration: 3000 });
+        this.loadTerrains();
+      },
+      error: (err) => {
+        const message = err.error?.message || 'Impossible de supprimer ce terrain (il est peut-être lié à une réservation).';
+        this.snackBar.open(message, 'Fermer', { duration: 5000 });
+      }
     });
   }
 }
