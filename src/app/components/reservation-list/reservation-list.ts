@@ -90,4 +90,6 @@ export class ReservationListComponent implements OnInit, AfterViewInit {
       error: (err) => console.error('Erreur suppression réservation :', err)
     });
   }
+
+
 }

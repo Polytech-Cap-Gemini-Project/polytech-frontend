@@ -1,0 +1,57 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  padding-top: 24px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 340px;
+  padding: 24px 16px;
+  text-align: center;
+  background-color: #ffffff;
+  border-radius: 2px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.login-title {
+  font-size: 22px;
+  font-weight: 400;
+  color: #333333;
+  margin: 8px 0 16px 0;
+}
+
+.login-subtitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: #222222;
+  line-height: 1.4;
+  margin-bottom: 28px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.full-width {
+  width: 85%;
+  margin-bottom: 12px;
+}
+
+/* Fond transparent sur les champs Material pour garder uniquement la ligne du bas */
+::ng-deep .login-form .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: transparent;
+}
+
+.button-container {
+  margin-top: 28px;
+  margin-bottom: 8px;
+}
+
+button[type="submit"] {
+  letter-spacing: 0.5px;
+  padding: 0 24px;
+  border-radius: 2px;
+}

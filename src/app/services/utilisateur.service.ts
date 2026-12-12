@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
 import { Utilisateur } from '../models/utilisateur.model';
 
 @Injectable({ providedIn: 'root' })
@@ -26,5 +26,19 @@ export class UtilisateurService {
 
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
+  login(username: string, password: string): Observable<Utilisateur> {
+    return this.http.post<Utilisateur>(`${this.apiUrl}/login`, { username, password }).pipe(
+      tap((user) => localStorage.setItem('currentUser', JSON.stringify(user)))
+    );
+  }
+
+  logout(): void {
+    localStorage.removeItem('currentUser');
+  }
+
+  isLoggedIn(): boolean {
+    return localStorage.getItem('currentUser') !== null;
   }
 }

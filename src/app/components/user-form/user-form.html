@@ -1,0 +1,32 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <mat-card-content>
+      <h1 class="login-title">Page de Connexion</h1>
+      <p class="login-subtitle">
+        Vous devez être connecté pour<br>accéder à la page
+      </p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Username</mat-label>
+          <input matInput type="text" formControlName="username">
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Password</mat-label>
+          <input matInput type="password" formControlName="password">
+        </mat-form-field>
+
+        @if (errorMessage) {
+        <p style="color: #d32f2f; font-size: 13px; margin-top: 8px;">{{ errorMessage }}</p>
+        }
+
+        <div class="button-container">
+          <button mat-flat-button color="primary" type="submit" [disabled]="loginForm.invalid">
+            LOGIN
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
