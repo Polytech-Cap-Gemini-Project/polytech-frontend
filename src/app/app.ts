@@ -3,6 +3,7 @@ import {Router, RouterLink, RouterLinkActive, RouterOutlet} from '@angular/route
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { UtilisateurService } from './services/utilisateur.service';
 
 @Component({
   selector: 'app-root',
@@ -12,6 +13,13 @@ import { MatIconModule } from '@angular/material/icon';
 })
 export class App {
   private router = inject(Router);
+
+  private utilisateurService = inject(UtilisateurService);
+
+  logout(): void {
+    this.utilisateurService.logout();
+    this.router.navigate(['/user']);
+  }
 
   isUserPage(): boolean {
     return this.router.url.includes('/user');
