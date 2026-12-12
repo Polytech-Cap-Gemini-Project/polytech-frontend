@@ -16,6 +16,10 @@ export class ReservationService {
     return this.http.get<Reservation[]>(`${this.apiUrl}/utilisateur/${utilisateurId}`);
   }
 
+  getById(id: number): Observable<Reservation> {
+    return this.http.get<Reservation>(`${this.apiUrl}/${id}`);
+  }
+
   create(reservation: Reservation): Observable<Reservation> {
     return this.http.post<Reservation>(this.apiUrl, reservation);
   }
