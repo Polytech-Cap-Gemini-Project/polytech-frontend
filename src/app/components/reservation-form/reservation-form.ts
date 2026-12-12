@@ -16,7 +16,6 @@ import { TerrainService } from '../../services/terrain.service';
   selector: 'app-reservation-form',
   imports: [
     ReactiveFormsModule,
-    RouterLink,
     MatFormFieldModule,
     MatSelectModule,
     MatButtonModule
