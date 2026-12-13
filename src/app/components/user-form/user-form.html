@@ -1,29 +1,37 @@
 <div class="login-container">
   <mat-card class="login-card">
     <mat-card-content>
-      <h1 class="login-title">Page de Connexion</h1>
+      <h1 class="login-title" id="login-title">Page de Connexion</h1>
       <p class="login-subtitle">
         Vous devez être connecté pour<br>accéder à la page
       </p>
 
-      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" aria-labelledby="login-title" class="login-form">
         <mat-form-field appearance="fill" class="full-width">
-          <mat-label>Username</mat-label>
-          <input matInput type="text" formControlName="username">
+          <mat-label>Identifiant</mat-label>
+          <input matInput type="text" formControlName="username" required autocomplete="username" >
+          @if (loginForm.get('username')?.hasError('required') && loginForm.get('username')?.touched) {
+            <mat-error>L'identifiant est obligatoire</mat-error>
+          }
         </mat-form-field>
 
         <mat-form-field appearance="fill" class="full-width">
-          <mat-label>Password</mat-label>
-          <input matInput type="password" formControlName="password">
+          <mat-label>Mot de passe</mat-label>
+          <input matInput type="password" formControlName="password" required autocomplete="current-password">
+          @if (loginForm.get('password')?.hasError('required') && loginForm.get('password')?.touched) {
+            <mat-error>Le mot de passe est obligatoire</mat-error>
+          }
         </mat-form-field>
 
         @if (errorMessage) {
-        <p style="color: #d32f2f; font-size: 13px; margin-top: 8px;">{{ errorMessage }}</p>
+        <p role="alert" aria-live="assertive" style="color: #d32f2f; font-size: 13px; margin-top: 8px;">
+          {{ errorMessage }}
+        </p>
         }
 
         <div class="button-container">
-          <button mat-flat-button color="primary" type="submit" [disabled]="loginForm.invalid">
-            LOGIN
+          <button mat-flat-button color="primary" type="submit" [disabled]="loginForm.invalid" aria-label="Se connecter">
+            Se connecter
           </button>
         </div>
       </form>
