@@ -1,9 +1,9 @@
 <div class="center-form-container">
-  <h2 class="center-form-title">
+  <h2 class="center-form-title" id="reservation-form-title">
     {{ isEditMode ? 'Modifier une réservation' : 'Créer une réservation' }}
   </h2>
 
-  <form class="center-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <form class="center-form" [formGroup]="form" (ngSubmit)="onSubmit()" aria-labelledby="reservation-form-title">
     <mat-form-field appearance="fill" class="full-width">
       <mat-label>Utilisateur:</mat-label>
       <mat-select formControlName="utilisateurId" required>
@@ -11,6 +11,9 @@
         <mat-option [value]="u.id">{{ u.email }}</mat-option>
         }
       </mat-select>
+      @if (form.get('utilisateurId')?.hasError('required') && form.get('utilisateurId')?.touched) {
+        <mat-error>L'utilisateur est obligatoire</mat-error>
+      }
     </mat-form-field>
 
     <mat-form-field appearance="fill" class="full-width">
@@ -20,10 +23,13 @@
         <mat-option [value]="t.id">{{ t.nom }}</mat-option>
         }
       </mat-select>
+      @if (form.get('terrainId')?.hasError('required') && form.get('terrainId')?.touched) {
+        <mat-error>Le lieu est obligatoire</mat-error>
+      }
     </mat-form-field>
 
     <div class="submit-row">
-      <button mat-raised-button class="btn-submit-purple" type="submit" [disabled]="form.invalid">
+      <button mat-raised-button class="btn-submit-purple" type="submit" [disabled]="form.invalid" [attr.aria-label]="isEditMode ? 'Modifier la réservation' : 'Créer la réservation'">
         {{ isEditMode ? 'Modifier' : 'Créer' }}
       </button>
     </div>
