@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit, ViewChild, inject } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
@@ -35,8 +35,8 @@ export class ReservationListComponent implements OnInit, AfterViewInit {
   displayedColumns: string[] = ['terrain', 'utilisateur', 'actions'];
   dataSource = new MatTableDataSource<Reservation>([]);
 
-  utilisateurs: Utilisateur[] = [];
-  terrains: Terrain[] = [];
+  utilisateurs = signal<Utilisateur[]>([]);
+  terrains = signal<Terrain[]>([]);
   selectedUtilisateurId: number | null = null;
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
@@ -47,8 +47,8 @@ export class ReservationListComponent implements OnInit, AfterViewInit {
       terrains: this.terrainService.getAll()
     }).subscribe({
       next: ({ utilisateurs, terrains }) => {
-        this.utilisateurs = utilisateurs;
-        this.terrains = terrains;
+        this.utilisateurs.set(utilisateurs);
+        this.terrains.set(terrains);
         this.loadReservations();
       },
       error: (err) => console.error('Erreur chargement référentiels :', err)
@@ -76,11 +76,11 @@ export class ReservationListComponent implements OnInit, AfterViewInit {
   }
 
   getTerrainNom(terrainId: number): string {
-    return this.terrains.find((t) => t.id === terrainId)?.nom ?? `Terrain #${terrainId}`;
+    return this.terrains().find((t) => t.id === terrainId)?.nom ?? `Terrain #${terrainId}`;
   }
 
   getUtilisateurEmail(utilisateurId: number): string {
-    return this.utilisateurs.find((user) => user.id === utilisateurId)?.email ?? `Utilisateur #${utilisateurId}`;
+    return this.utilisateurs().find((user) => user.id === utilisateurId)?.email ?? `Utilisateur #${utilisateurId}`;
   }
 
   deleteReservation(id?: number): void {

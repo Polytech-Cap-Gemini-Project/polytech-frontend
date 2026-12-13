@@ -3,8 +3,8 @@
     <mat-label>Utilisateur</mat-label>
     <mat-select [value]="selectedUtilisateurId" (selectionChange)="onUtilisateurChange($event.value)">
       <mat-option [value]="null">Tous les utilisateurs</mat-option>
-      @for (u of utilisateurs; track u.id) {
-      <mat-option [value]="u.id">{{ u.email }}</mat-option>
+      @for (user of utilisateurs(); track user.id) {
+      <mat-option [value]="user.id">{{ user.email }}</mat-option>
       }
     </mat-select>
   </mat-form-field>
