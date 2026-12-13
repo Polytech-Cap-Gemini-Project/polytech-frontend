@@ -3,6 +3,11 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { Utilisateur } from '../models/utilisateur.model';
 
+export interface LoginResponse {
+  token: string;
+  user: Utilisateur;
+}
+
 @Injectable({ providedIn: 'root' })
 export class UtilisateurService {
   private http = inject(HttpClient);
@@ -28,17 +33,28 @@ export class UtilisateurService {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 
-  login(username: string, password: string): Observable<Utilisateur> {
-    return this.http.post<Utilisateur>(`${this.apiUrl}/login`, { username, password }).pipe(
-      tap((user) => localStorage.setItem('currentUser', JSON.stringify(user)))
+  login(username: string, password: string): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(`${this.apiUrl}/login`, { username, password }).pipe(
+      tap((res) => {
+        localStorage.setItem('jwt_token', res.token);
+        localStorage.setItem('currentUser', JSON.stringify(res.user));
+      })
     );
   }
 
   logout(): void {
+    localStorage.removeItem('jwt_token');
     localStorage.removeItem('currentUser');
   }
 
   isLoggedIn(): boolean {
-    return localStorage.getItem('currentUser') !== null;
+    const token = localStorage.getItem('jwt_token');
+    if (!token) return false;
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1]));
+      return payload.exp * 1000 > Date.now();
+    } catch {
+      return false;
+    }
   }
 }
