@@ -1,7 +1,6 @@
 import { Component, AfterViewInit, inject } from '@angular/core';
 import * as L from 'leaflet';
-// Remplace par le vrai nom de ton service qui récupère tes terrains/données
-// import { TerrainService } from '../services/terrain.service';
+import { TerrainService } from '../../services/terrain.service';
 
 @Component({
   selector: 'app-map',
@@ -10,7 +9,7 @@ import * as L from 'leaflet';
 })
 export class MapComponent implements AfterViewInit {
   private map!: L.Map;
-  // private terrainService = inject(TerrainService);
+  private terrainService = inject(TerrainService);
 
   ngAfterViewInit(): void {
     this.fixDefaultMarkerIcons();
@@ -37,6 +36,16 @@ export class MapComponent implements AfterViewInit {
       zoom: 12
     });
 
+    const defaultIcon = L.icon({
+      iconUrl: 'assets/marker-icon.png',
+      shadowUrl: 'assets/marker-shadow.png',
+      iconSize: [25, 41],
+      iconAnchor: [12, 41],
+      popupAnchor: [1, -34],
+      shadowSize: [41, 41]
+    });
+    L.Marker.prototype.options.icon = defaultIcon;
+
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18,
       minZoom: 3,
@@ -45,21 +54,24 @@ export class MapComponent implements AfterViewInit {
   }
 
   private loadMarkers(): void {
-    // Exemple : récupère tes terrains depuis ton backend Spring Boot
-    /*
-    this.terrainService.getAll().subscribe((terrains) => {
-      terrains.forEach((terrain) => {
-        // Adapte latitude / longitude et le nom selon ton modèle JSON
-        L.marker([terrain.latitude, terrain.longitude])
-          .addTo(this.map)
-          .bindPopup(`<b>${terrain.nom}</b><br>${terrain.adresse || ''}`);
-      });
-    });
-    */
+    this.terrainService.getAll().subscribe({
+      next: (terrains) => {
+        terrains.forEach((terrain) => {
+          const geo = terrain.coordonnees?.geolocalisation;
+          if (!geo) return;
 
-    // Test rapide avec un marqueur sur Tours pour vérifier que ça marche :
-    L.marker([47.3941, 0.6848])
-      .addTo(this.map)
-      .bindPopup('<b>Centre de Tours</b>');
+          const [latStr, lonStr] = geo.split(',');
+          const lat = Number(latStr?.trim());
+          const lon = Number(lonStr?.trim());
+
+          if (!isNaN(lat) && !isNaN(lon)) {
+            L.marker([lat, lon])
+              .addTo(this.map)
+              .bindPopup(`<b>${terrain.nom}</b><br>Capacité : ${terrain.capacite}`);
+          }
+        });
+      },
+      error: (err) => console.error('Erreur chargement des marqueurs :', err)
+    });
   }
 }
