@@ -1,21 +1,23 @@
-<mat-toolbar class="polytech-toolbar">
-  <span class="polytech-brand">Open Data Polytech 2025</span>
-  @if (!isUserPage()) {
+<a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+<header>
   <mat-toolbar class="polytech-toolbar">
-    <a class="polytech-nav-link" routerLink="/terrains" routerLinkActive="active-link">Données</a>
-    <a class="polytech-nav-link" routerLink="/reservations" routerLinkActive="active-link">Réservations</a>
-    <a class="polytech-nav-link" routerLink="/map" routerLinkActive="active-link">Carte</a>
-    <span class="spacer"></span>
-    <button mat-icon-button (click)="logout()" aria-label="Déconnexion">
-      <mat-icon style="color: #ffffff;">logout</mat-icon>
-    </button>
+    <span class="polytech-brand">Open Data Polytech 2025</span>
+
+    @if (!isUserPage()) {
+    <nav aria-label="Navigation principale" style="display: flex; align-items: center; flex: 1;">
+      <a class="polytech-nav-link" routerLink="/terrains" routerLinkActive="active-link">Données</a>
+      <a class="polytech-nav-link" routerLink="/reservations" routerLinkActive="active-link">Réservations</a>
+      <a class="polytech-nav-link" routerLink="/map" routerLinkActive="active-link">Carte</a>
+      <span class="spacer"></span>
+      <button mat-icon-button (click)="logout()" aria-label="Déconnexion">
+        <mat-icon style="color: #ffffff;">logout</mat-icon>
+      </button>
+    </nav>
+    }
   </mat-toolbar>
-  }
+</header>
 
-
-  <span class="spacer"></span>
-</mat-toolbar>
-
-<div class="page-content">
+<main id="main-content" class="page-content" tabindex="-1">
   <router-outlet />
-</div>
+</main>
