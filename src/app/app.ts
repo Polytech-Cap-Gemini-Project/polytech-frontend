@@ -22,6 +22,6 @@ export class App {
   }
 
   isUserPage(): boolean {
-    return this.router.url.includes('/user');
+    return this.router.url === '/user' || this.router.url === '/register';
   }
 }

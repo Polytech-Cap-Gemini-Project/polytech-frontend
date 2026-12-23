@@ -57,4 +57,8 @@ export class UtilisateurService {
       return false;
     }
   }
+
+  register(user: Utilisateur): Observable<Utilisateur> {
+    return this.http.post<Utilisateur>(this.apiUrl, user);
+  }
 }

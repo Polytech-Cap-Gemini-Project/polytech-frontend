@@ -6,6 +6,7 @@ import { ReservationFormComponent } from './components/reservation-form/reservat
 import {UserForm} from './components/user-form/user-form';
 import {MapComponent} from './components/map/map';
 import { authGuard } from './guards/auth.guard';
+import { RegisterFormComponent } from './components/register-form/register-form';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'user', pathMatch: 'full' },
@@ -17,4 +18,6 @@ export const routes: Routes = [
   { path: 'reservations/new', component: ReservationFormComponent, canActivate: [authGuard] },
   { path: 'reservations/edit/:id', component: ReservationFormComponent, canActivate: [authGuard] },
   { path: 'map', component: MapComponent, canActivate: [authGuard] }
+  { path: 'register', component: RegisterFormComponent },
+
 ];

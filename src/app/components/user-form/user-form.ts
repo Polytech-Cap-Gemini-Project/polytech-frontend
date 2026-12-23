@@ -1,11 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router,RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { UtilisateurService } from '../../services/utilisateur.service';
+
 
 @Component({
   selector: 'app-user-form',
@@ -14,7 +15,8 @@ import { UtilisateurService } from '../../services/utilisateur.service';
     MatCardModule,
     MatFormFieldModule,
     MatInputModule,
-    MatButtonModule
+    MatButtonModule,
+    RouterLink
   ],
   templateUrl: './user-form.html',
   styleUrl: './user-form.css'
@@ -23,7 +25,7 @@ export class UserForm {
   private fb = inject(FormBuilder);
   private router = inject(Router);
   private utilisateurService = inject(UtilisateurService)
-  private errorMessage = '';
+  errorMessage = '';
 
   loginForm = this.fb.group({
     username: ['', Validators.required],

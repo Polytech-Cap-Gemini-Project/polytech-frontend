@@ -1,0 +1,72 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <mat-card-content>
+      <h1 id="register-title" class="login-title">Créer un compte</h1>
+      <p class="login-subtitle">
+        Remplissez les informations pour vous inscrire
+      </p>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" aria-labelledby="register-title" class="login-form">
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Nom</mat-label>
+          <input matInput type="text" formControlName="nom" required autocomplete="family-name">
+          @if (registerForm.get('nom')?.hasError('required') && registerForm.get('nom')?.touched) {
+          <mat-error>Le nom est obligatoire</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Prénom</mat-label>
+          <input matInput type="text" formControlName="prenom" required autocomplete="given-name">
+          @if (registerForm.get('prenom')?.hasError('required') && registerForm.get('prenom')?.touched) {
+          <mat-error>Le prénom est obligatoire</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" required autocomplete="email">
+          @if (registerForm.get('email')?.hasError('required') && registerForm.get('email')?.touched) {
+          <mat-error>L'email est obligatoire</mat-error>
+          } @else if (registerForm.get('email')?.hasError('email') && registerForm.get('email')?.touched) {
+          <mat-error>Format d'email invalide</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Identifiant (Username)</mat-label>
+          <input matInput type="text" formControlName="username" required autocomplete="username">
+          @if (registerForm.get('username')?.hasError('required') && registerForm.get('username')?.touched) {
+          <mat-error>L'identifiant est obligatoire</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Mot de passe</mat-label>
+          <input matInput type="password" formControlName="password" required autocomplete="new-password">
+          @if (registerForm.get('password')?.hasError('required') && registerForm.get('password')?.touched) {
+          <mat-error>Le mot de passe est obligatoire</mat-error>
+          } @else if (registerForm.get('password')?.hasError('minlength') && registerForm.get('password')?.touched) {
+          <mat-error>4 caractères minimum</mat-error>
+          }
+        </mat-form-field>
+
+        @if (errorMessage) {
+        <p role="alert" aria-live="assertive" style="color: #d32f2f; font-size: 13px; margin-top: 8px;">
+          {{ errorMessage }}
+        </p>
+        }
+
+        <div class="button-container">
+          <button mat-flat-button color="primary" type="submit" [disabled]="registerForm.invalid" aria-label="S'inscrire">
+            S'INSCRIRE
+          </button>
+        </div>
+
+        <p style="text-align: center; margin-top: 16px; font-size: 14px;">
+          Déjà un compte ? <a routerLink="/user">Se connecter</a>
+        </p>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
