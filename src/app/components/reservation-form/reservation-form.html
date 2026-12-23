@@ -28,6 +28,30 @@
       }
     </mat-form-field>
 
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Quantité:</mat-label>
+      <input matInput type="number" min="1" formControlName="reservation" required />
+      @if (form.get('reservation')?.invalid && form.get('reservation')?.touched) {
+      <mat-error>La quantité est obligatoire (min. 1)</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Date de début:</mat-label>
+      <input matInput type="datetime-local" formControlName="dateDebut" required />
+      @if (form.get('dateDebut')?.hasError('required') && form.get('dateDebut')?.touched) {
+      <mat-error>La date de début est obligatoire</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Date de fin:</mat-label>
+      <input matInput type="datetime-local" formControlName="dateFin" required />
+      @if (form.get('dateFin')?.hasError('required') && form.get('dateFin')?.touched) {
+      <mat-error>La date de fin est obligatoire</mat-error>
+      }
+    </mat-form-field>
+
     <div class="submit-row">
       <button mat-raised-button class="btn-submit-purple" type="submit" [disabled]="form.invalid" [attr.aria-label]="isEditMode ? 'Modifier la réservation' : 'Créer la réservation'">
         {{ isEditMode ? 'Modifier' : 'Créer' }}

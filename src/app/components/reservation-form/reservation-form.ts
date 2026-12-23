@@ -11,6 +11,7 @@ import { Terrain } from '../../models/terrain.model';
 import { ReservationService } from '../../services/reservation.service';
 import { UtilisateurService } from '../../services/utilisateur.service';
 import { TerrainService } from '../../services/terrain.service';
+import { MatInputModule } from '@angular/material/input';
 
 @Component({
   selector: 'app-reservation-form',
@@ -18,7 +19,8 @@ import { TerrainService } from '../../services/terrain.service';
     ReactiveFormsModule,
     MatFormFieldModule,
     MatSelectModule,
-    MatButtonModule
+    MatButtonModule,
+    MatInputModule
   ],
   templateUrl: './reservation-form.html'
 })
@@ -37,7 +39,10 @@ export class ReservationFormComponent implements OnInit {
 
   form = this.fb.group({
     utilisateurId: [null as number | null, Validators.required],
-    terrainId: [null as number | null, Validators.required]
+    terrainId: [null as number | null, Validators.required],
+    reservation: [1, [Validators.required, Validators.min(1)]],
+    dateDebut: ['', Validators.required],
+    dateFin: ['', Validators.required]
   });
 
   ngOnInit(): void {
@@ -61,7 +66,10 @@ export class ReservationFormComponent implements OnInit {
         if (reservation) {
           this.form.patchValue({
             utilisateurId: reservation.utilisateurId,
-            terrainId: reservation.terrainId
+            terrainId: reservation.terrainId,
+            reservation: reservation.reservation,
+            dateDebut: reservation.dateDebut ? reservation.dateDebut.slice(0, 16) : '',
+            dateFin: reservation.dateFin ? reservation.dateFin.slice(0, 16) : ''
           });
         }
       },
@@ -71,13 +79,16 @@ export class ReservationFormComponent implements OnInit {
 
   onSubmit(): void {
     if (this.form.invalid) return;
-    const { utilisateurId, terrainId } = this.form.getRawValue();
-    if (utilisateurId === null || terrainId === null) return;
+    const { utilisateurId, terrainId, reservation, dateDebut, dateFin } = this.form.getRawValue();
+    if (utilisateurId === null || terrainId === null || reservation === null || !dateDebut || !dateFin) return;
 
     const payload: Reservation = {
       id: this.reservationId,
       utilisateurId,
-      terrainId
+      terrainId,
+      reservation,
+      dateDebut,
+      dateFin
     };
 
     const request$ = this.isEditMode && this.reservationId

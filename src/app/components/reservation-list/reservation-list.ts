@@ -13,6 +13,7 @@ import { Terrain } from '../../models/terrain.model';
 import { ReservationService } from '../../services/reservation.service';
 import { UtilisateurService } from '../../services/utilisateur.service';
 import { TerrainService } from '../../services/terrain.service';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-reservation-list',
@@ -23,7 +24,8 @@ import { TerrainService } from '../../services/terrain.service';
     MatFormFieldModule,
     MatSelectModule,
     MatButtonModule,
-    MatIconModule
+    MatIconModule,
+    DatePipe
   ],
   templateUrl: './reservation-list.html'
 })
@@ -32,7 +34,7 @@ export class ReservationListComponent implements OnInit, AfterViewInit {
   private utilisateurService = inject(UtilisateurService);
   private terrainService = inject(TerrainService);
 
-  displayedColumns: string[] = ['terrain', 'utilisateur', 'actions'];
+  displayedColumns: string[] = ['terrain', 'utilisateur', 'reservation', 'dateDebut', 'dateFin', 'actions'];
   dataSource = new MatTableDataSource<Reservation>([]);
 
   utilisateurs = signal<Utilisateur[]>([]);
