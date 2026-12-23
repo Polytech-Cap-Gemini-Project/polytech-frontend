@@ -31,7 +31,8 @@ export class TerrainFormComponent implements OnInit {
 
   form = this.fb.nonNullable.group({
     nom: ['', Validators.required],
-    capacite: [1, [Validators.required, Validators.min(1)]],
+    quantite: [1, [Validators.required, Validators.min(1)]],
+    description: [''],
     latitude: [0, Validators.required],
     longitude: [0, Validators.required]
   });
@@ -47,9 +48,10 @@ export class TerrainFormComponent implements OnInit {
           const [lat, lon] = (terrain.coordonnees?.geolocalisation ?? '').split(',');
           this.form.patchValue({
             nom: terrain.nom,
-            capacite: terrain.capacite,
-            latitude: lat ? Number(lat.trim()) : 0,
-            longitude: lon ? Number(lon.trim()) : 0
+            quantite: terrain.quantite,
+            description: terrain.description ?? '',
+            latitude: terrain.coordonnees?.latitude ? Number(terrain.coordonnees.latitude) : 0,
+            longitude: terrain.coordonnees?.longitude ? Number(terrain.coordonnees.longitude) : 0
           });
         },
         error: () => {
@@ -66,10 +68,12 @@ export class TerrainFormComponent implements OnInit {
     const payload: Terrain = {
       id: this.terrainId,
       nom: raw.nom,
-      capacite: raw.capacite,
+      quantite: raw.quantite,
+      description: raw.description,
       coordonnees: {
         id: this.coordonneesId,
-        geolocalisation: `${raw.latitude},${raw.longitude}`
+        latitude: String(raw.latitude),
+        longitude: String(raw.longitude)
       }
     };
 

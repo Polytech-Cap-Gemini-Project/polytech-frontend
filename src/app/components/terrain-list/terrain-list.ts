@@ -23,7 +23,7 @@ export class TerrainListComponent implements OnInit, AfterViewInit {
   private terrainService = inject(TerrainService);
   private snackBar = inject(MatSnackBar);
 
-  displayedColumns: string[] = ['nom', 'capacite', 'pointGeo', 'actions'];
+  displayedColumns: string[] = ['nom', 'quantite', 'description', 'pointGeo', 'actions'];
   dataSource = new MatTableDataSource<Terrain>([]);
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
