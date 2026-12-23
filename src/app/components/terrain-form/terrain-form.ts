@@ -45,7 +45,6 @@ export class TerrainFormComponent implements OnInit {
       this.terrainService.getById(this.terrainId).subscribe({
         next: (terrain) => {
           this.coordonneesId = terrain.coordonnees?.id;
-          const [lat, lon] = (terrain.coordonnees?.geolocalisation ?? '').split(',');
           this.form.patchValue({
             nom: terrain.nom,
             quantite: terrain.quantite,

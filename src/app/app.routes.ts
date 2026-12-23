@@ -17,7 +17,7 @@ export const routes: Routes = [
   { path: 'reservations', component: ReservationListComponent, canActivate: [authGuard] },
   { path: 'reservations/new', component: ReservationFormComponent, canActivate: [authGuard] },
   { path: 'reservations/edit/:id', component: ReservationFormComponent, canActivate: [authGuard] },
-  { path: 'map', component: MapComponent, canActivate: [authGuard] }
+  { path: 'map', component: MapComponent, canActivate: [authGuard] },
   { path: 'register', component: RegisterFormComponent },
 
 ];
