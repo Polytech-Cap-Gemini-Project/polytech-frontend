@@ -1,4 +1,5 @@
 export interface Coordonnees {
   id?: number;
-  geolocalisation: string;
+  latitude : string;
+  longitude : string;
 }

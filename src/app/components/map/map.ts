@@ -57,17 +57,13 @@ export class MapComponent implements AfterViewInit {
     this.terrainService.getAll().subscribe({
       next: (terrains) => {
         terrains.forEach((terrain) => {
-          const geo = terrain.coordonnees?.geolocalisation;
-          if (!geo) return;
-
-          const [latStr, lonStr] = geo.split(',');
-          const lat = Number(latStr?.trim());
-          const lon = Number(lonStr?.trim());
+          const lat = Number(terrain.coordonnees?.latitude);
+          const lon = Number(terrain.coordonnees?.longitude);
 
           if (!isNaN(lat) && !isNaN(lon)) {
             L.marker([lat, lon])
               .addTo(this.map)
-              .bindPopup(`<b>${terrain.nom}</b><br>Capacité : ${terrain.capacite}`);
+              .bindPopup(`<b>${terrain.nom}</b><br>Quantité : ${terrain.quantite}`);
           }
         });
       },
