@@ -14,10 +14,10 @@
 
     <mat-form-field appearance="fill" class="full-width">
       <mat-label>Quantité:</mat-label>
+      <input matInput type="number" formControlName="quantite" required />
       @if (form.get('quantite')?.invalid && form.get('quantite')?.touched) {
-        <mat-error>La quantité est obligatoire</mat-error>
+      <mat-error>La quantité est obligatoire</mat-error>
       }
-      <input matInput type="number" formControlName="capacite" required />
     </mat-form-field>
 
     <mat-form-field appearance="fill" class="full-width">
