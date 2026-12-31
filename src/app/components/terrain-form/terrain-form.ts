@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -10,13 +10,8 @@ import { Terrain } from '../../models/terrain.model';
 
 @Component({
   selector: 'app-terrain-form',
-  imports: [
-    ReactiveFormsModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatButtonModule
-  ],
-  templateUrl: './terrain-form.html'
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule],
+  templateUrl: './terrain-form.html',
 })
 export class TerrainFormComponent implements OnInit {
   private fb = inject(FormBuilder);
@@ -24,6 +19,7 @@ export class TerrainFormComponent implements OnInit {
   private router = inject(Router);
   private terrainService = inject(TerrainService);
   private snackBar = inject(MatSnackBar);
+  errorMessage = signal<string>('');
 
   isEditMode = false;
   terrainId?: number;
@@ -34,7 +30,7 @@ export class TerrainFormComponent implements OnInit {
     quantite: [1, [Validators.required, Validators.min(1)]],
     description: [''],
     latitude: [0, Validators.required],
-    longitude: [0, Validators.required]
+    longitude: [0, Validators.required],
   });
 
   ngOnInit(): void {
@@ -50,17 +46,18 @@ export class TerrainFormComponent implements OnInit {
             quantite: terrain.quantite,
             description: terrain.description ?? '',
             latitude: terrain.coordonnees?.latitude ? Number(terrain.coordonnees.latitude) : 0,
-            longitude: terrain.coordonnees?.longitude ? Number(terrain.coordonnees.longitude) : 0
+            longitude: terrain.coordonnees?.longitude ? Number(terrain.coordonnees.longitude) : 0,
           });
         },
         error: () => {
           this.snackBar.open('Erreur lors du chargement du terrain.', 'Fermer', { duration: 4000 });
-        }
+        },
       });
     }
   }
 
   onSubmit(): void {
+    this.errorMessage.set('');
     if (this.form.invalid) return;
 
     const raw = this.form.getRawValue();
@@ -72,13 +69,14 @@ export class TerrainFormComponent implements OnInit {
       coordonnees: {
         id: this.coordonneesId,
         latitude: String(raw.latitude),
-        longitude: String(raw.longitude)
-      }
+        longitude: String(raw.longitude),
+      },
     };
 
-    const request$ = this.isEditMode && this.terrainId
-      ? this.terrainService.update(this.terrainId, payload)
-      : this.terrainService.create(payload);
+    const request$ =
+      this.isEditMode && this.terrainId
+        ? this.terrainService.update(this.terrainId, payload)
+        : this.terrainService.create(payload);
 
     request$.subscribe({
       next: () => {
@@ -87,9 +85,8 @@ export class TerrainFormComponent implements OnInit {
         this.router.navigate(['/terrains']);
       },
       error: (err) => {
-        const message = err.error?.message || 'Erreur lors de l\'enregistrement du terrain.';
-        this.snackBar.open(message, 'Fermer', { duration: 5000 });
-      }
+        this.errorMessage.set(err.error?.message || "Erreur lors de l'enregistrement du terrain.");
+      },
     });
   }
 }

@@ -51,7 +51,11 @@
       <mat-error>La date de fin est obligatoire</mat-error>
       }
     </mat-form-field>
-
+    @if (errorMessage()) {
+    <p role="alert" aria-live="assertive" style="color: #d32f2f; font-size: 13px; margin-bottom: 12px;">
+      {{ errorMessage() }}
+    </p>
+    }
     <div class="submit-row">
       <button mat-raised-button class="btn-submit-purple" type="submit" [disabled]="form.invalid" [attr.aria-label]="isEditMode ? 'Modifier la réservation' : 'Créer la réservation'">
         {{ isEditMode ? 'Modifier' : 'Créer' }}

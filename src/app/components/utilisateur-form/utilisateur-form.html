@@ -48,9 +48,9 @@
       }
     </mat-form-field>
 
-    @if (errorMessage) {
+    @if (errorMessage()) {
     <p role="alert" aria-live="assertive" style="color: #d32f2f; font-size: 13px; margin-bottom: 12px;">
-      {{ errorMessage }}
+      {{ errorMessage() }}
     </p>
     }
 

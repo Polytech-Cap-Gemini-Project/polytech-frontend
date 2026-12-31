@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -21,7 +21,7 @@ export class UtilisateurFormComponent implements OnInit {
 
   isEditMode = false;
   userId?: number;
-  errorMessage = '';
+  errorMessage = signal<string>('');
 
   form = this.fb.group({
     nom: ['', Validators.required],
@@ -32,6 +32,7 @@ export class UtilisateurFormComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    this.errorMessage.set('');
     const idParam = this.route.snapshot.paramMap.get('id');
     if (idParam) {
       this.isEditMode = true;
@@ -46,7 +47,9 @@ export class UtilisateurFormComponent implements OnInit {
             password: '',
           });
         },
-        error: () => (this.errorMessage = "Impossible de charger l'utilisateur."),
+        error: (err) => this.errorMessage.set(
+          err.error?.message || "Erreur lors de l'enregistrement de l'utilisateur."
+        ),
       });
     } else {
       this.form.get('password')?.setValidators([Validators.required, Validators.minLength(4)]);
@@ -56,7 +59,7 @@ export class UtilisateurFormComponent implements OnInit {
 
   onSubmit(): void {
     if (this.form.invalid) return;
-    this.errorMessage = '';
+    this.errorMessage.set('');
 
     const raw = this.form.getRawValue();
     const payload: Utilisateur = {
@@ -75,8 +78,8 @@ export class UtilisateurFormComponent implements OnInit {
     request$.subscribe({
       next: () => this.router.navigate(['/utilisateurs']),
       error: (err) => {
-        this.errorMessage =
-          err.error?.message || "Erreur lors de l'enregistrement de l'utilisateur.";
+        this.errorMessage.set(
+          err.error?.message || "Erreur lors de l'enregistrement de l'utilisateur.");
       },
     });
   }
